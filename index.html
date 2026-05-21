@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SayHey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="join-container">
+    <div class="logo">
+      <span class="logo-antenna">📻</span>
+      <h1>SAYHEY</h1>
+      <p class="logo-sub">무전기 채팅</p>
+    </div>
+
+    <div class="join-form">
+      <input
+        type="text"
+        id="nick"
+        placeholder="닉네임"
+        maxlength="12"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <input
+        type="text"
+        id="room"
+        placeholder="방코드"
+        maxlength="20"
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <button class="btn-join" id="joinBtn">입 장</button>
+    </div>
+
+    <p class="hint">같은 방코드를 입력하면<br>같은 방에 입장합니다</p>
+  </div>
+
+  <script type="module" src="js/join.js"></script>
+</body>
+</html>

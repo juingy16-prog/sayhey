@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>SayHey</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="room-body">
+
+  <!-- Header: room code + member list -->
+  <header class="room-header">
+    <div class="room-info">
+      <span class="room-code-label">ROOM</span>
+      <span id="roomCode" class="room-code-value">---</span>
+    </div>
+    <div class="member-list" id="memberList"></div>
+  </header>
+
+  <!-- Mode toggle -->
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="modeWalkie">📻 무전기</button>
+    <button class="mode-btn" id="modeMorse">· − 모스부호</button>
+  </div>
+
+  <!-- Walkie-talkie panel -->
+  <div class="mode-panel" id="walkiePanel">
+    <div class="status-display" id="talkingStatus">대기중 · · ·</div>
+    <button class="ptt-btn" id="pttBtn">
+      <span class="ptt-icon">🎙️</span>
+      <span class="ptt-text">누르는 동안 말하기</span>
+    </button>
+  </div>
+
+  <!-- Morse code panel -->
+  <div class="mode-panel hidden" id="morsePanel">
+
+    <!-- Received letters display -->
+    <div class="morse-received">
+      <div class="received-header">
+        <span class="received-label">수신</span>
+        <button class="received-clear" id="receivedClear">지우기</button>
+      </div>
+      <div class="received-text" id="receivedText"></div>
+    </div>
+
+    <!-- Current morse input display -->
+    <div class="morse-input-area">
+      <div class="morse-display" id="morseDisplay"></div>
+      <div class="morse-letter" id="morseLetter"></div>
+    </div>
+
+    <!-- TAP button -->
+    <button class="morse-tap-btn" id="morseTapBtn">TAP</button>
+
+    <!-- Guide button -->
+    <div class="morse-bottom-bar">
+      <button class="morse-guide-btn" id="morseGuideBtn">모스부호 안내 ?</button>
+    </div>
+  </div>
+
+  <!-- Morse guide modal -->
+  <div class="modal-overlay hidden" id="morseModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>모스부호 코드표</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <p class="modal-note">
+        짧게 탭 = · (dit) &nbsp;|&nbsp; 길게 탭 = − (dah) &nbsp;|&nbsp; 800ms 뒤 글자 확정
+      </p>
+      <div class="morse-table" id="morseTable"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/room.js"></script>
+</body>
+</html>
