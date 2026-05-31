@@ -8,7 +8,7 @@
 </head>
 <body class="room-body">
 
-  <!-- Header: room code + member list -->
+  <!-- Header -->
   <header class="room-header">
     <div class="room-info">
       <span class="room-code-label">ROOM</span>
@@ -17,59 +17,48 @@
     <div class="member-list" id="memberList"></div>
   </header>
 
-  <!-- Mode toggle -->
+  <!-- 수신 내역 (항상 표시) -->
+  <div class="received-panel">
+    <div class="received-top">
+      <span class="received-label">수신</span>
+      <button class="received-clear" id="receivedClear">지우기</button>
+    </div>
+    <div class="received-text" id="receivedText">
+      <span class="received-empty">메시지가 없어요</span>
+    </div>
+  </div>
+
+  <!-- 상태 표시 -->
+  <div class="status-bar" id="talkingStatus">대기중 · · ·</div>
+
+  <!-- 모드 토글 (버튼만 바뀜) -->
   <div class="mode-toggle">
     <button class="mode-btn active" id="modeWalkie">📻 무전기</button>
     <button class="mode-btn" id="modeMorse">· − 모스부호</button>
   </div>
 
-  <!-- Walkie-talkie panel -->
-  <div class="mode-panel" id="walkiePanel">
-    <div class="status-display" id="talkingStatus">대기중 · · ·</div>
-    <button class="ptt-btn" id="pttBtn">
-      <span class="ptt-icon">🎙️</span>
-      <span class="ptt-text">누르는 동안 말하기</span>
+  <!-- 모스부호 입력 표시 (모스부호 모드일 때만) -->
+  <div class="morse-seq-area hidden" id="morseSeqArea">
+    <span class="morse-display" id="morseDisplay"></span>
+    <span class="morse-letter" id="morseLetter"></span>
+  </div>
+
+  <!-- 메인 버튼 (PTT ↔ TAP으로 전환) -->
+  <div class="main-btn-wrap">
+    <button class="main-btn ptt-btn" id="mainBtn">
+      <span class="main-btn-icon" id="mainBtnIcon">🎙️</span>
+      <span class="main-btn-text" id="mainBtnText">누르는 동안 말하기</span>
     </button>
   </div>
 
-  <!-- Morse code panel -->
-  <div class="mode-panel hidden" id="morsePanel">
-
-    <!-- Received letters display -->
-    <div class="morse-received">
-      <div class="received-header">
-        <span class="received-label">수신</span>
-        <button class="received-clear" id="receivedClear">지우기</button>
+  <!-- 모스부호 안내 (모스부호 모드일 때만) -->
+  <div class="guide-section hidden" id="guideSection">
+    <button class="guide-toggle-btn" id="morseGuideBtn">모스부호 안내 ▾</button>
+    <div class="guide-panel hidden" id="guidePanel">
+      <div class="guide-hint-bar">
+        짧게 탭 <span class="hint-symbol">·</span> &nbsp;|&nbsp; 길게 탭 <span class="hint-symbol">−</span> &nbsp;|&nbsp; 800ms 뒤 글자 확정
       </div>
-      <div class="received-text" id="receivedText"></div>
-    </div>
-
-    <!-- Current morse input display -->
-    <div class="morse-input-area">
-      <div class="morse-display" id="morseDisplay"></div>
-      <div class="morse-letter" id="morseLetter"></div>
-    </div>
-
-    <!-- TAP button -->
-    <button class="morse-tap-btn" id="morseTapBtn">TAP</button>
-
-    <!-- Guide button -->
-    <div class="morse-bottom-bar">
-      <button class="morse-guide-btn" id="morseGuideBtn">모스부호 안내 ?</button>
-    </div>
-  </div>
-
-  <!-- Morse guide modal -->
-  <div class="modal-overlay hidden" id="morseModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h2>모스부호 코드표</h2>
-        <button class="modal-close" id="modalClose">✕</button>
-      </div>
-      <p class="modal-note">
-        짧게 탭 = · (dit) &nbsp;|&nbsp; 길게 탭 = − (dah) &nbsp;|&nbsp; 800ms 뒤 글자 확정
-      </p>
-      <div class="morse-table" id="morseTable"></div>
+      <div class="guide-tables" id="morseTable"></div>
     </div>
   </div>
 
