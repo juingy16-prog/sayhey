@@ -132,6 +132,7 @@ export class WalkieTalkie {
       audio.playsInline = true;
       document.body.appendChild(audio);
       this.audioElements[peerId] = audio;
+      if (typeof applyVolume === 'function') applyVolume();
     };
 
     pc.onicecandidate = (e) => {

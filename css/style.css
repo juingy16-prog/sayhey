@@ -305,6 +305,79 @@ input[type="text"]::placeholder {
   text-shadow: 0 0 8px var(--ptt-glow);
 }
 
+/* Volume bar */
+.volume-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.5rem 1rem 0;
+  background: var(--panel);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+}
+
+.volume-dial-wrap {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+}
+
+.volume-dial {
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 50%;
+}
+
+.volume-dial:active {
+  cursor: grabbing;
+}
+
+.dial-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.02rem;
+  pointer-events: none;
+  font-family: var(--font);
+}
+
+.mute-btn {
+  background: var(--panel2);
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.mute-btn:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.mute-btn:active {
+  transform: scale(0.9);
+}
+
+.volume-caption {
+  color: var(--text-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.08rem;
+}
+
 /* Mode toggle */
 .mode-toggle {
   display: flex;

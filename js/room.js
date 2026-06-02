@@ -33,8 +33,135 @@ const guidePanel    = $('guidePanel');
 const morseTableEl  = $('morseTable');
 const receivedText  = $('receivedText');
 const receivedClear = $('receivedClear');
+const muteBtn       = $('muteBtn');
+const volumeDial    = $('volumeDial');
+const dialLabel     = $('dialLabel');
 
 roomCodeEl.textContent = roomCode;
+
+// ── Volume Dial ──────────────────────────────────────
+let isMuted   = false;
+let dialValue = 100; // 0–100
+
+const CTX       = volumeDial.getContext('2d');
+const DIAL_R    = 36;    // canvas center
+const MIN_ANG   = 135;   // degrees (7 o'clock)
+const MAX_ANG   = 405;   // degrees (5 o'clock, wrapping through 360)
+const ARC_SPAN  = MAX_ANG - MIN_ANG; // 270°
+
+function drawDial(value) {
+  const dpr = window.devicePixelRatio || 1;
+  const size = 72;
+  volumeDial.width  = size * dpr;
+  volumeDial.height = size * dpr;
+  volumeDial.style.width  = size + 'px';
+  volumeDial.style.height = size + 'px';
+  CTX.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const cx = size / 2, cy = size / 2, r = 30;
+  CTX.clearRect(0, 0, size, size);
+
+  const toRad = d => (d - 90) * Math.PI / 180;
+  const startA = toRad(MIN_ANG);
+  const fillA  = toRad(MIN_ANG + (value / 100) * ARC_SPAN);
+  const endA   = toRad(MAX_ANG);
+
+  // Track (background arc)
+  CTX.beginPath();
+  CTX.arc(cx, cy, r, startA, endA);
+  CTX.strokeStyle = '#30363d';
+  CTX.lineWidth   = 6;
+  CTX.lineCap     = 'round';
+  CTX.stroke();
+
+  // Fill arc
+  if (value > 0 && !isMuted) {
+    CTX.beginPath();
+    CTX.arc(cx, cy, r, startA, fillA);
+    CTX.strokeStyle = '#60a5fa';
+    CTX.lineWidth   = 6;
+    CTX.lineCap     = 'round';
+    CTX.stroke();
+  }
+
+  // Knob circle
+  CTX.beginPath();
+  CTX.arc(cx, cy, 16, 0, Math.PI * 2);
+  CTX.fillStyle = '#21262d';
+  CTX.fill();
+  CTX.strokeStyle = isMuted ? '#6e7681' : '#60a5fa';
+  CTX.lineWidth = 2;
+  CTX.stroke();
+
+  // Indicator dot on knob
+  const dotAngle = toRad(MIN_ANG + (value / 100) * ARC_SPAN);
+  const dotX = cx + 10 * Math.cos(dotAngle);
+  const dotY = cy + 10 * Math.sin(dotAngle);
+  CTX.beginPath();
+  CTX.arc(dotX, dotY, 2.5, 0, Math.PI * 2);
+  CTX.fillStyle = isMuted ? '#6e7681' : '#60a5fa';
+  CTX.fill();
+}
+
+function setDialValue(v) {
+  dialValue = Math.max(0, Math.min(100, Math.round(v)));
+  dialLabel.textContent = dialValue;
+  drawDial(dialValue);
+  applyVolume();
+}
+
+function applyVolume() {
+  const vol = isMuted ? 0 : dialValue / 100;
+  if (typeof wt !== 'undefined') {
+    Object.values(wt.audioElements).forEach(a => { a.volume = vol; });
+  }
+}
+
+// Drag interaction
+let dragStartY = null, dragStartVal = null;
+
+function onDragStart(e) {
+  e.preventDefault();
+  dragStartY   = (e.touches ? e.touches[0].clientY : e.clientY);
+  dragStartVal = dialValue;
+  window.addEventListener('mousemove', onDragMove);
+  window.addEventListener('mouseup',   onDragEnd);
+  window.addEventListener('touchmove', onDragMove, { passive: false });
+  window.addEventListener('touchend',  onDragEnd);
+}
+
+function onDragMove(e) {
+  e.preventDefault();
+  const y     = e.touches ? e.touches[0].clientY : e.clientY;
+  const delta = dragStartY - y; // drag up = louder
+  setDialValue(dragStartVal + delta * 0.8);
+}
+
+function onDragEnd() {
+  window.removeEventListener('mousemove', onDragMove);
+  window.removeEventListener('mouseup',   onDragEnd);
+  window.removeEventListener('touchmove', onDragMove);
+  window.removeEventListener('touchend',  onDragEnd);
+}
+
+volumeDial.addEventListener('mousedown',  onDragStart);
+volumeDial.addEventListener('touchstart', onDragStart, { passive: false });
+
+// Scroll wheel on dial
+volumeDial.addEventListener('wheel', e => {
+  e.preventDefault();
+  setDialValue(dialValue + (e.deltaY < 0 ? 5 : -5));
+}, { passive: false });
+
+muteBtn.addEventListener('click', () => {
+  isMuted = !isMuted;
+  muteBtn.textContent = isMuted ? '🔇' : '🔊';
+  drawDial(dialValue);
+  applyVolume();
+});
+
+// Initial draw
+drawDial(dialValue);
 
 // ── Mode ─────────────────────────────────────────────
 let mode = 'walkie';

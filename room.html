@@ -31,6 +31,16 @@
   <!-- 상태 표시 -->
   <div class="status-bar" id="talkingStatus">대기중 · · ·</div>
 
+  <!-- 음량 조절 -->
+  <div class="volume-bar">
+    <div class="volume-dial-wrap">
+      <canvas class="volume-dial" id="volumeDial" width="72" height="72"></canvas>
+      <span class="dial-label" id="dialLabel">100</span>
+    </div>
+    <button class="mute-btn" id="muteBtn" title="음소거">🔊</button>
+    <span class="volume-caption">스피커 음량</span>
+  </div>
+
   <!-- 모드 토글 (버튼만 바뀜) -->
   <div class="mode-toggle">
     <button class="mode-btn active" id="modeWalkie">📻 무전기</button>
